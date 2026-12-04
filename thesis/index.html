@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What You See Is What You Measure? Neural Scene Representations for Accurate Food Volume Estimation</title>
+    <meta name="description" content="Doctoral thesis, Universitat de Barcelona, 2026. Seven publications that take a short 360° video of a food item to a metric volume, and make radiance-field benchmarks cheaper to evaluate with a statistically audited subset.">
+    <meta property="og:title" content="What You See Is What You Measure? Neural Scene Representations for Accurate Food Volume Estimation">
+    <meta property="og:description" content="Doctoral thesis by compendium of seven publications, Universitat de Barcelona, 2026.">
+    <meta property="og:image" content="https://amughrabi.github.io/thesis/imgs/overview.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://amughrabi.github.io/thesis/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://amughrabi.github.io/thesis/">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-size: 16px; }
+        .lead-text { text-align: justify; }
+        h1 small { display: block; font-size: 70%; margin-top: 6px; color: #333; }
+        .venue { font-size: 17px; color: #1b6f63; font-weight: 600; margin-top: -4px; }
+        .author-list { display: flex; justify-content: center; flex-wrap: wrap; padding-left: 0; }
+        .author-item { margin: 10px 18px; text-align: center; }
+        .author-item small { color: #555; }
+        figure { margin: 22px 0; }
+        figure img { width: 100%; max-width: 760px; display: block; margin: 0 auto; border: 1px solid #e6e6e6; border-radius: 4px; }
+        figcaption { font-size: 14px; color: #555; margin-top: 8px; text-align: justify; }
+        h2 { margin-top: 34px; font-size: 28px; }
+        h2[id] { scroll-margin-top: 16px; }
+        .tldr-heading { margin-top: 8px; margin-bottom: 10px; }
+        .tldr { border-left: 5px solid #1b9e77; background: #f6fbf9;
+                padding: 16px 20px; margin: 0 0 26px; border-radius: 4px; }
+        .tldr-lead { font-size: 19px; line-height: 1.5; margin-bottom: 10px; }
+        .tldr-sub { font-size: 15.5px; color: #444; margin-bottom: 0; text-align: justify; }
+        .caveat { background: #fbfbf4; border-left: 4px solid #b9b98a;
+                  padding: 10px 14px; font-size: 15px; margin: 18px 0; }
+        .conditions li { margin-bottom: 6px; }
+        .conditions .rq { color: #1b6f63; font-size: 14px; }
+        /* Headline numbers under the people: the result at a glance. */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 6px; }
+        .stat { background: #f6fbf9; border: 1px solid #d5ebe4; border-radius: 6px; padding: 12px 10px; text-align: center; }
+        .stat b { display: block; font-size: 26px; line-height: 1.1; color: #1b6f63; }
+        .stat span { display: block; font-size: 13.5px; color: #555; margin-top: 4px; }
+        .page-nav { text-align: center; font-size: 14.5px; margin: 14px 0 0; }
+        .page-nav a { margin: 0 8px; white-space: nowrap; }
+        .paper { border: 1px solid #d5ebe4; border-radius: 6px; padding: 14px 18px; margin: 14px 0; background: #fbfdfc; }
+        .paper-tag { font-size: 13px; color: #1b6f63; font-weight: 600; letter-spacing: .03em; }
+        .paper h3 { font-size: 19px; margin: 4px 0 6px; }
+        .paper p { margin-bottom: 6px; }
+        .paper-authors, .paper-venue { font-size: 14.5px; color: #444; }
+        .paper-venue { font-style: italic; }
+        .paper-links { font-size: 14.5px; margin-bottom: 0 !important; }
+        .logo-strip { display: flex; align-items: center; justify-content: center;
+                      gap: 42px; flex-wrap: wrap; margin: 26px 0 8px; }
+        .logo-strip img { height: 58px; width: auto; filter: grayscale(100%);
+                          opacity: .75; transition: opacity .2s, filter .2s; }
+        .logo-strip a:hover img { filter: none; opacity: 1; }
+        .citation-wrap { position: relative; }
+        .citation { background: #f7f7f7; padding: 12px; border-radius: 4px;
+                    font-family: monospace; font-size: 13px; white-space: pre-wrap;
+                    overflow-x: auto; word-break: break-word; }
+        .copy-btn { position: absolute; top: 8px; right: 8px; font-size: 12.5px; padding: 2px 10px;
+                    border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; }
+        footer { margin: 46px 0 30px; font-size: 14px; color: #666; text-align: center; }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 767.98px) {
+            html, body { overflow-x: hidden; }
+            body { font-size: 15px; }
+            h1 { font-size: 26px; line-height: 1.25; }
+            h2 { font-size: 22px; margin-top: 26px; }
+            .container { padding-left: 14px; padding-right: 14px; }
+            .lead-text, .tldr-sub, figcaption { text-align: left; }
+            .tldr { padding: 13px 15px; }
+            .tldr-lead { font-size: 17px; }
+            .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .stat b { font-size: 22px; }
+            .page-nav a { margin: 0 5px; }
+            .paper { padding: 12px 14px; }
+            .citation { font-size: 12px; }
+            .logo-strip { gap: 22px; }
+            .logo-strip img { height: 42px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-4" style="max-width: 980px;">
+
+    <div class="row">
+        <div class="col-12 text-center mb-2">
+            <h1 class="mb-3">What You See Is What You Measure?<small>Neural Scene Representations for Accurate Food Volume Estimation</small></h1>
+            <p class="venue">Doctoral thesis &middot; Doctoral Programme in Mathematics and Computer Science &middot; Universitat de Barcelona, 2026</p>
+
+            <ul class="list-inline author-list mb-0">
+                <li class="list-inline-item author-item">
+                    <a href="https://amughrabi.github.io/">Ahmad AlMughrabi</a>
+                    <br><small>Doctoral candidate</small>
+                    <br><small>Universitat de Barcelona</small>
+                </li>
+            </ul>
+            <ul class="list-inline author-list">
+                <li class="list-inline-item author-item">
+                    <a href="https://ricjm.github.io/">Ricardo Marques</a>
+                    <br><small>Supervisor</small>
+                    <br><small>Universitat Pompeu Fabra</small>
+                </li>
+                <li class="list-inline-item author-item">
+                    <a href="http://www.ub.edu/cvub/petiaradeva/">Petia Radeva</a>
+                    <br><small>Supervisor and tutor</small>
+                    <br><small>Universitat de Barcelona</small>
+                </li>
+            </ul>
+            <small class="text-muted">A thesis by compendium of seven publications. The full text will be linked here after the defence.</small>
+
+            <div class="stats">
+                <div class="stat"><b>7</b><span>publications along one pipeline, from capture to volume</span></div>
+                <div class="stat"><b>3,522</b><span>Nutrition5k scenes in N5k360 that complete radiance-field training</span></div>
+                <div class="stat"><b>4.26%</b><span>mean absolute volume error of VolETA++ on 13 multi-view items, as published</span></div>
+                <div class="stat"><b>48</b><span>scenes to screen radiance-field methods with RASS, about 73 times fewer</span></div>
+            </div>
+
+            <nav class="page-nav" aria-label="On this page">
+                <a href="#tldr">TL;DR</a> <a href="#question">The question</a> <a href="#overview">Overview</a>
+                <a href="#papers">Publications</a> <a href="#related">Related work</a>
+                <a href="#funding">Funding</a> <a href="#citation">Citation</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h2 class="tldr-heading" id="tldr">TL;DR</h2>
+            <div class="tldr">
+                <p class="tldr-lead">A photo shows what is on the plate. A short video around it can also show how
+                much, if a neural scene representation is made to measure the food instead of only rendering it.</p>
+                <p class="tldr-sub">The seven publications of this thesis follow one pipeline. Pre-NeRF 360 keeps
+                the sharp, distinct frames of a casual 360&deg; video, recovers the camera poses, and turns
+                Nutrition5k into the N5k360 benchmark. FoodMem isolates the food in every frame from a single mask,
+                and BenchSeg, with 25,284 annotated frames, places it among the two leading of 35 configurations.
+                VolETA, VolTex and VolETA++ reconstruct the food as a neural surface and measure its volume in metric
+                units; each version drops dependencies of the one before, from the depth sensor to the last manual
+                step, and VolETA++ reads the metric scale from a checkerboard. On the 13 multi-view items
+                of the CVPR 2024 MetaFood challenge, the mean absolute percentage error goes from 7.84% to 4.46%
+                and, as published, 4.26%. RASS, finally, selects subsets of N5k360 that match the benchmark's
+                global Zip-NeRF metrics within declared tolerances, with a size certified statistically.</p>
+            </div>
+
+            <h2 id="question">The question</h2>
+            <p class="lead-text">A radiance field learns to reproduce how a scene looks; nothing in its training
+            asks it to get the size of an object right. The thesis names five conditions under which what a camera
+            sees becomes a measurement of food volume, and asks one research question for each:</p>
+            <ol class="conditions">
+                <li><b>Usable input:</b> frames and camera poses good enough to train on.
+                    <span class="rq">RQ1 &middot; Pre-NeRF 360</span></li>
+                <li><b>An isolated food item:</b> masks of the food that agree across views.
+                    <span class="rq">RQ2 &middot; FoodMem, BenchSeg</span></li>
+                <li><b>A metric scale:</b> volume in real units, without depth sensing or manual steps.
+                    <span class="rq">RQ3 &middot; VolETA, VolTex, VolETA++</span></li>
+                <li><b>Validation against an independent reference:</b> scanned ground truth under a protocol
+                    shared with other teams. <span class="rq">RQ4 &middot; the MetaFood challenge report</span></li>
+                <li><b>An evaluation whose reliability is known:</b> benchmark subsets whose size is certified.
+                    <span class="rq">RQ5 &middot; RASS</span></li>
+            </ol>
+            <p class="lead-text">For single solid food items filmed from many views with a checkerboard, the
+            publications meet the first four conditions for volume, and the fifth for view synthesis.</p>
+            <div class="caveat">
+                <b>Seeing is not yet measuring.</b> A radiance field can render convincing images of a shape that
+                is wrong, and the method with the best shape is not always the one with the best volume, so both
+                have to be reported. Capture with a single camera view, scale without a reference object, and the
+                step from volume to nutrients remain open.
+            </div>
+
+            <h2 id="overview">Overview</h2>
+            <figure>
+                <img src="imgs/overview.png" width="1268" height="1009" alt="Diagram of the pipeline: 360-degree capture, frames and poses (P1), food masks (P2 and P7), neural surface and metric volume (P5, P3 and P4 as three versions of one method), with compact benchmark subsets (P6) and the shared benchmark (P5) at the bottom">
+                <figcaption>Where each publication acts on the way from a video around the plate to a volume in
+                metric units. Solid arrows carry the data from one stage to the next, thin arrows lead from one
+                version of the volume method to the next, and dashed arrows mark outputs that a later paper reuses.
+                P1 to P7 number the publications as the thesis does, and the chapters are those of the thesis
+                document.</figcaption>
+            </figure>
+
+            <h2 id="papers">Publications</h2>
+            <p class="lead-text">In the order of the thesis, which follows the pipeline.</p>
+
+            <div class="paper">
+                <div class="paper-tag">P1 &middot; Chapter 3 &middot; usable input</div>
+                <h3><a href="https://doi.org/10.1007/978-3-031-99565-1_7">Enriching Unbounded Appearances for Neural Radiance Fields</a></h3>
+                <p class="paper-authors"><b>A. AlMughrabi</b>, U. Haroon, R. Marques, P. Radeva</p>
+                <p class="paper-venue">IbPRIA 2025, Lecture Notes in Computer Science 15937, pp. 80&ndash;96, Springer, 2026</p>
+                <p>Pre-NeRF 360 filters a 360&deg; food video down to sharp, non-redundant frames and estimates
+                their poses with featuremetric structure from motion. Applied to Nutrition5k, it gives the N5k360
+                benchmark.</p>
+                <p class="paper-links"><a href="https://doi.org/10.1007/978-3-031-99565-1_7">paper</a> &middot;
+                <a href="https://github.com/GCVCG/pre-nerf">code</a> &middot;
+                <a href="../prenerf/">project page, N5k360 and weights</a></p>
+            </div>
+
+            <div class="paper">
+                <div class="paper-tag">P2 &middot; Chapter 4 &middot; an isolated food item</div>
+                <h3><a href="https://doi.org/10.1016/j.patrec.2025.03.014">FoodMem: Near Real-Time and Precise Food Video Segmentation</a></h3>
+                <p class="paper-authors"><b>A. AlMughrabi</b>, A. Galán, R. Marques, P. Radeva</p>
+                <p class="paper-venue">Pattern Recognition Letters 192, pp. 59&ndash;64, 2025</p>
+                <p>FoodMem segments the food once and carries the mask through the rest of the video with a
+                memory-based tracker, without training on the target data. It comes with the FoodMask
+                benchmark.</p>
+                <p class="paper-links"><a href="https://doi.org/10.1016/j.patrec.2025.03.014">paper</a> &middot;
+                <a href="https://github.com/GCVCG/FoodMem">code</a> &middot;
+                <a href="../foodmem/">project page</a> &middot;
+                <a href="https://doi.org/10.6084/m9.figshare.28638806">FoodMask data</a></p>
+            </div>
+
+            <div class="paper">
+                <div class="paper-tag">P7 &middot; Chapter 5 &middot; an isolated food item</div>
+                <h3><a href="https://doi.org/10.1016/j.eswa.2026.135234">BenchSeg: A Densely Annotated Dataset and Benchmark for Multi-View Food Video Segmentation</a></h3>
+                <p class="paper-authors"><b>A. AlMughrabi</b>, G. Rivo, F. Al-Areqi, C. Jiménez-Farfán, U. Haroon, H. Jung, B. Busam, R. Marques, P. Radeva</p>
+                <p class="paper-venue">Expert Systems with Applications 338, article 135234, 2027</p>
+                <p>BenchSeg annotates all 25,284 frames of 55 multi-view food videos and scores 35 segmentation
+                configurations per frame and over time. FoodMem overlaps the ground truth better than its own
+                segmenter applied frame by frame in 51 of the 55 videos.</p>
+                <p class="paper-links"><a href="https://doi.org/10.1016/j.eswa.2026.135234">paper</a> &middot;
+                <a href="https://github.com/GCVCG/BenchSeg">code</a> &middot;
+                <a href="../benchseg/">project page and dataset</a></p>
+            </div>
+
+            <div class="paper">
+                <div class="paper-tag">P5 &middot; Chapter 6 &middot; validation against a reference</div>
+                <h3><a href="https://doi.org/10.1109/JBHI.2026.3669573">Physically Informed 3D Food Reconstruction: Methods and Results</a></h3>
+                <p class="paper-authors">J. He, Y. Chen, G. Vinod, X. Zhang, T. I. Mahmud, <b>A. AlMughrabi</b>, U. Haroon, R. Marques, P. Radeva, Y. Jueluo, C. Shi, P. Wang, P. Xi, A. Wong, F. Zhu</p>
+                <p class="paper-venue">IEEE Journal of Biomedical and Health Informatics, Early Access, 2026</p>
+                <p>The report of the CVPR 2024 MetaFood challenge compares reconstructions with scanned ground
+                truth under one physically informed protocol. VolETA, which won first place, has the lowest volume
+                error of the three methods reported: 7.84% on the 13 multi-view items.</p>
+                <p class="paper-links"><a href="https://doi.org/10.1109/JBHI.2026.3669573">paper</a> &middot;
+                <a href="https://github.com/GCVCG/VolETA-MetaFood">VolETA code</a> &middot;
+                <a href="../VolETA-MetaFood/">VolETA project page</a></p>
+            </div>
+
+            <div class="paper">
+                <div class="paper-tag">P3 &middot; Chapter 7 &middot; a metric scale</div>
+                <h3><a href="https://doi.org/10.1109/CVPRW67362.2025.00049">VolTex: Food Volume Estimation Using Text-Guided Segmentation and Neural Surface Reconstruction</a></h3>
+                <p class="paper-authors"><b>A. AlMughrabi</b>, U. Haroon, R. Marques, P. Radeva</p>
+                <p class="paper-venue">CVPR Workshops 2025, 2nd MetaFood Workshop, pp. 450&ndash;457</p>
+                <p>VolTex works without depth and lets the user choose the food by its name, through text-guided
+                segmentation. On the same 13 items, the error falls to 4.46%.</p>
+                <p class="paper-links"><a href="https://doi.org/10.1109/CVPRW67362.2025.00049">paper</a> &middot;
+                <a href="https://github.com/GCVCG/VolTex">code</a></p>
+            </div>
+
+            <div class="paper">
+                <div class="paper-tag">P4 &middot; Chapter 8 &middot; a metric scale</div>
+                <h3><a href="https://openaccess.thecvf.com/content/CVPR2026W/MTF/html/AlMughrabi_VolETA_A_Fully_Automatic_Depth-Free_Radiance-Field_Framework_for_Food_3D_CVPRW_2026_paper.html">VolETA++: A Fully Automatic Depth-Free Radiance-Field Framework for Food 3D Reconstruction and Volume Estimation</a></h3>
+                <p class="paper-authors"><b>A. AlMughrabi</b>, R. Marques, P. Radeva</p>
+                <p class="paper-venue">CVPR Workshops 2026, 3rd MetaFood Workshop, pp. 9482&ndash;9491</p>
+                <p>VolETA++ has no manual step: FoodMem provides the food masks, and the metric scale comes from a
+                checkerboard detected automatically. As published, it reaches 4.26% on the same items, and its
+                shape error is below VolETA's on 12 of the 13.</p>
+                <p class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026W/MTF/html/AlMughrabi_VolETA_A_Fully_Automatic_Depth-Free_Radiance-Field_Framework_for_Food_3D_CVPRW_2026_paper.html">paper</a> &middot;
+                <a href="https://github.com/GCVCG/VolETAPP">code</a></p>
+            </div>
+
+            <div class="paper">
+                <div class="paper-tag">P6 &middot; Chapter 9 &middot; an evaluation whose reliability is known</div>
+                <h3><a href="https://openreview.net/forum?id=ytAbjAspfi">RASS: Risk-Audited Budget Selection for Compact NeRF Benchmark Subsets</a></h3>
+                <p class="paper-authors"><b>A. AlMughrabi</b>, F. Serret, R. Marques, P. Radeva</p>
+                <p class="paper-venue">NeurIPS 2026, Evaluations and Datasets Track (accepted, to appear)</p>
+                <p>RASS selects small subsets of N5k360 whose global Zip-NeRF metrics stay within declared
+                tolerances of the full benchmark, and certifies the subset size statistically: 48 scenes for
+                screening, about 73 times fewer, and 96 for reporting.</p>
+                <p class="paper-links"><a href="https://openreview.net/forum?id=ytAbjAspfi">paper</a> &middot;
+                <a href="https://github.com/GCVCG/RASS">code</a> &middot;
+                <a href="../RASS/">project page</a> &middot;
+                <a href="https://www.kaggle.com/datasets/ahmadalmughrabi/rass-nerf-benchmark-artifact">data</a></p>
+            </div>
+
+            <h2 id="related">Related work</h2>
+            <p class="lead-text">A second line of food volume estimation, built on point clouds (VolE, VolE++,
+            PreVolE, MVSBoost and VolE-Complete), was co-led with <a href="https://umairharon.github.io/">Umair
+            Haroon</a> and belongs to Umair Haroon's doctoral thesis. This thesis cites it as related work and
+            does not include it.</p>
+
+            <h2 id="funding">Funding</h2>
+            <p class="lead-text">The thesis was funded by an FPI predoctoral fellowship of the Spanish Ministry of
+            Science and Innovation (PREP2022-000101) in the IDEATE project (PID2022-141566NB-I00). The FPI
+            programme's aid for stays at other research centres supported a research stay at the Technical
+            University of Munich. The grants behind each publication are listed in the papers.</p>
+            <div class="logo-strip">
+                <a href="https://www.ub.edu/"><img src="../benchseg/imgs/logo-ub.png" alt="Universitat de Barcelona" width="531" height="160" loading="lazy"></a>
+                <a href="https://www.upf.edu/"><img src="../benchseg/imgs/logo-upf.png" alt="Universitat Pompeu Fabra" width="463" height="160" loading="lazy"></a>
+                <a href="https://www.tum.de/"><img src="../benchseg/imgs/logo-tum.png" alt="Technical University of Munich" width="491" height="160" loading="lazy"></a>
+            </div>
+
+            <h2 id="citation">Citation</h2>
+            <div class="citation-wrap">
+            <button class="copy-btn" type="button" onclick="navigator.clipboard.writeText(document.getElementById('bibtex').innerText).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1500); })">Copy</button>
+            <div class="citation" id="bibtex">@phdthesis{almughrabi2026thesis,
+  title  = {What You See Is What You Measure? Neural Scene Representations for Accurate Food Volume Estimation},
+  author = {AlMughrabi, Ahmad},
+  school = {Universitat de Barcelona},
+  year   = {2026}
+}</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Universitat de Barcelona &middot; Doctoral Programme in Mathematics and Computer Science<br>
+        <a href="https://amughrabi.github.io/">amughrabi.github.io</a>
+    </footer>
+
+</div>
+</body>
+</html>
