@@ -137,16 +137,17 @@
                 and BenchSeg, with 25,284 annotated frames, places it among the two leading of 35 configurations.
                 VolETA, VolTex and VolETA++ reconstruct the food as a neural surface and measure its volume in metric
                 units; each version drops dependencies of the one before, from the depth sensor to the last manual
-                step, and VolETA++ reads the metric scale from a checkerboard. On the 13 multi-view items
-                of the CVPR 2024 MetaFood challenge, the mean absolute percentage error goes from 7.84% to 4.46%
-                and, as published, 4.26%. RASS, finally, selects subsets of N5k360 that match the benchmark's
-                global Zip-NeRF metrics within declared tolerances, with a size certified statistically.</p>
+                step, and VolETA++ reads the metric scale from a checkerboard. On the challenge's 13 multi-view
+                items (CVPR 2024 MetaFood), VolETA's entry has a mean absolute percentage error of 7.84%; VolTex and
+                VolETA++, tuned on the released items, report 4.46% and, as published, 4.26%. RASS, finally, picks
+                subsets of N5k360 that reproduce the benchmark's global Zip-NeRF metrics within stated tolerances
+                and gives their size a statistical certificate.</p>
             </div>
 
             <h2 id="question">The question</h2>
             <p class="lead-text">A radiance field learns to reproduce how a scene looks; nothing in its training
-            asks it to get the size of an object right. The thesis names five conditions under which what a camera
-            sees becomes a measurement of food volume, and asks one research question for each:</p>
+            asks it to get the size of an object right. The thesis proposes five conditions for turning what a
+            camera sees into a measurement of food volume, and asks one research question for each:</p>
             <ol class="conditions">
                 <li><b>Usable input:</b> frames and camera poses good enough to train on.
                     <span class="rq">RQ1 &middot; Pre-NeRF 360</span></li>
@@ -154,16 +155,16 @@
                     <span class="rq">RQ2 &middot; FoodMem, BenchSeg</span></li>
                 <li><b>A metric scale:</b> volume in real units, without depth sensing or manual steps.
                     <span class="rq">RQ3 &middot; VolETA, VolTex, VolETA++</span></li>
-                <li><b>Validation against an independent reference:</b> scanned ground truth under a protocol
-                    shared with other teams. <span class="rq">RQ4 &middot; the MetaFood challenge report</span></li>
+                <li><b>Validation against an independent reference:</b> volumes and shapes checked against 3D
+                    scans, with an evaluation protocol common to several teams. <span class="rq">RQ4 &middot; the MetaFood challenge report</span></li>
                 <li><b>An evaluation whose reliability is known:</b> benchmark subsets whose size is certified.
                     <span class="rq">RQ5 &middot; RASS</span></li>
             </ol>
             <p class="lead-text">For single solid food items filmed from many views with a checkerboard, the
-            publications meet the first four conditions for volume, and the fifth for view synthesis.</p>
+            publications satisfy conditions one to four for volume; condition five is met for view synthesis only.</p>
             <div class="caveat">
-                <b>Seeing is not yet measuring.</b> A radiance field can render convincing images of a shape that
-                is wrong, and the method with the best shape is not always the one with the best volume, so both
+                <b>Seeing is not yet measuring.</b> Good-looking renderings do not guarantee a correct shape, and
+                the method with the best shape is not always the one with the best volume, so both
                 have to be reported. Capture with a single camera view, scale without a reference object, and the
                 step from volume to nutrients remain open.
             </div>
@@ -186,9 +187,9 @@
                 <h3><a href="https://doi.org/10.1007/978-3-031-99565-1_7">Enriching Unbounded Appearances for Neural Radiance Fields</a></h3>
                 <p class="paper-authors"><b>A. AlMughrabi</b>, U. Haroon, R. Marques, P. Radeva</p>
                 <p class="paper-venue">IbPRIA 2025, Lecture Notes in Computer Science 15937, pp. 80&ndash;96, Springer, 2026</p>
-                <p>Pre-NeRF 360 filters a 360&deg; food video down to sharp, non-redundant frames and estimates
-                their poses with featuremetric structure from motion. Applied to Nutrition5k, it gives the N5k360
-                benchmark.</p>
+                <p>Pre-NeRF 360 filters a 360&deg; food video down to sharp, non-redundant frames and recovers
+                the camera poses by structure from motion with featuremetric refinement. Run on the Nutrition5k
+                videos, it produced the N5k360 benchmark.</p>
                 <p class="paper-links"><a href="https://doi.org/10.1007/978-3-031-99565-1_7">paper</a> &middot;
                 <a href="https://github.com/GCVCG/pre-nerf">code</a> &middot;
                 <a href="../prenerf/">project page, N5k360 and weights</a></p>
@@ -213,8 +214,8 @@
                 <h3><a href="https://doi.org/10.1016/j.eswa.2026.135234">BenchSeg: A Densely Annotated Dataset and Benchmark for Multi-View Food Video Segmentation</a></h3>
                 <p class="paper-authors"><b>A. AlMughrabi</b>, G. Rivo, F. Al-Areqi, C. Jiménez-Farfán, U. Haroon, H. Jung, B. Busam, R. Marques, P. Radeva</p>
                 <p class="paper-venue">Expert Systems with Applications 338, article 135234, 2027</p>
-                <p>BenchSeg annotates all 25,284 frames of 55 multi-view food videos and scores 35 segmentation
-                configurations per frame and over time. FoodMem overlaps the ground truth better than its own
+                <p>BenchSeg labels every one of the 25,284 frames in 55 food videos taken from many viewpoints and
+                compares 35 segmentation configurations, frame by frame and across time. FoodMem overlaps the ground truth better than its own
                 segmenter applied frame by frame in 51 of the 55 videos.</p>
                 <p class="paper-links"><a href="https://doi.org/10.1016/j.eswa.2026.135234">paper</a> &middot;
                 <a href="https://github.com/GCVCG/BenchSeg">code</a> &middot;
@@ -227,8 +228,9 @@
                 <p class="paper-authors">J. He, Y. Chen, G. Vinod, X. Zhang, T. I. Mahmud, <b>A. AlMughrabi</b>, U. Haroon, R. Marques, P. Radeva, Y. Jueluo, C. Shi, P. Wang, P. Xi, A. Wong, F. Zhu</p>
                 <p class="paper-venue">IEEE Journal of Biomedical and Health Informatics, Early Access, 2026</p>
                 <p>The report of the CVPR 2024 MetaFood challenge compares reconstructions with scanned ground
-                truth under one physically informed protocol. VolETA, which won first place, has the lowest volume
-                error of the three methods reported: 7.84% on the 13 multi-view items.</p>
+                truth under one physically informed protocol. VolETA, the first-place entry, reaches a mean absolute
+                percentage error of 7.84% over the 13 multi-view items, the best of the three methods the report
+                describes.</p>
                 <p class="paper-links"><a href="https://doi.org/10.1109/JBHI.2026.3669573">paper</a> &middot;
                 <a href="https://github.com/GCVCG/VolETA-MetaFood">VolETA code</a> &middot;
                 <a href="../VolETA-MetaFood/">VolETA project page</a></p>
@@ -262,9 +264,9 @@
                 <h3><a href="https://openreview.net/forum?id=ytAbjAspfi">RASS: Risk-Audited Budget Selection for Compact NeRF Benchmark Subsets</a></h3>
                 <p class="paper-authors"><b>A. AlMughrabi</b>, F. Serret, R. Marques, P. Radeva</p>
                 <p class="paper-venue">NeurIPS 2026, Evaluations and Datasets Track (accepted, to appear)</p>
-                <p>RASS selects small subsets of N5k360 whose global Zip-NeRF metrics stay within declared
-                tolerances of the full benchmark, and certifies the subset size statistically: 48 scenes for
-                screening, about 73 times fewer, and 96 for reporting.</p>
+                <p>RASS chooses compact subsets of N5k360 on which every global Zip-NeRF metric stays within a
+                stated tolerance of its value on the full benchmark, and gives their size a statistical
+                certificate: 48 scenes for screening, roughly a 73-fold reduction, and 96 for reporting results.</p>
                 <p class="paper-links"><a href="https://openreview.net/forum?id=ytAbjAspfi">paper</a> &middot;
                 <a href="https://github.com/GCVCG/RASS">code</a> &middot;
                 <a href="../RASS/">project page</a> &middot;
@@ -278,10 +280,9 @@
             does not include it.</p>
 
             <h2 id="funding">Funding</h2>
-            <p class="lead-text">The thesis was funded by an FPI predoctoral fellowship of the Spanish Ministry of
-            Science and Innovation (PREP2022-000101) in the IDEATE project (PID2022-141566NB-I00). The FPI
-            programme's aid for stays at other research centres supported a research stay at the Technical
-            University of Munich. The grants behind each publication are listed in the papers.</p>
+            <p class="lead-text">Funding came from the Spanish Ministry of Science and Innovation through an FPI
+            predoctoral fellowship (PREP2022-000101) linked to the IDEATE project (PID2022-141566NB-I00); FPI
+            mobility aid paid for a three-month stay at the Technical University of Munich. The grants behind each publication are listed in the papers.</p>
             <div class="logo-strip">
                 <a href="https://www.ub.edu/"><img src="../benchseg/imgs/logo-ub.png" alt="Universitat de Barcelona" width="531" height="160" loading="lazy"></a>
                 <a href="https://www.upf.edu/"><img src="../benchseg/imgs/logo-upf.png" alt="Universitat Pompeu Fabra" width="463" height="160" loading="lazy"></a>
